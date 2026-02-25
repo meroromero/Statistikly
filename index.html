@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistikly | Mean, Median, Modus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981; /* Emerald Green */
+            --secondary: #0f172a; /* Navy */
+            --bg: #f0fdf4;
+            --text: #1e293b;
+            --card: #ffffff;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        [data-theme="dark"] {
+            --bg: #020617;
+            --text: #f1f5f9;
+            --card: #0f172a;
+            --primary: #34d399;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            padding: 1rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { 
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            color: var(--primary);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 4rem 1rem 3rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(15, 23, 42, 0.05));
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--secondary);
+        }
+
+        [data-theme="dark"] .hero-section h1 { color: #fff; }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        .container { max-width: 850px; margin: 0 auto; padding: 0 20px; }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 { border-left: 5px solid var(--primary); padding-left: 15px; margin-bottom: 1.5rem; }
+
+        .formula-box {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.25rem;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .step { background: rgba(16, 185, 129, 0.1); padding: 12px 15px; margin: 10px 0; border-radius: 8px; font-size: 0.95rem; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; margin: 2rem 0 4rem; }
+
+        .btn-main {
+            background: var(--primary);
+            color: white; border: none; padding: 15px 30px; border-radius: 12px;
+            font-weight: bold; cursor: pointer; font-size: 1rem;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .option {
+            width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #e2e8f0;
+            border-radius: 12px; background: transparent; color: var(--text);
+            cursor: pointer; text-align: left; font-size: 1rem;
+        }
+
+        .correct { background-color: var(--success) !important; color: white !important; border-color: var(--success) !important; }
+        .wrong { background-color: var(--danger) !important; color: white !important; border-color: var(--danger) !important; }
+
+        .mode-toggle { cursor: pointer; padding: 8px 15px; border-radius: 20px; border: 1px solid var(--primary); background: transparent; color: var(--text); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Statistikly</div>
+    <button class="mode-toggle" onclick="toggleMode()" id="theme-btn">🌙 Mode Gelap</button>
+</nav>
+
+<div class="hero-section" id="hero">
+    <h1>Mean, Median, & Modus</h1>
+    <p>Statistika Dasar: Mengukur Pemusatan Data</p>
+</div>
+
+<div class="container">
+    <div id="materi-page">
+        <div class="card">
+            <h2>1. Mean (Rata-rata)</h2>
+            <p>Mean adalah jumlah seluruh data dibagi dengan banyak data.</p>
+            
+            <div class="formula-box">Mean = (Jumlah Data) / (Banyak Data)</div>
+            <p><strong>Contoh:</strong> Data: 2, 4, 6</p>
+            <div class="step">Jumlah: 2 + 4 + 6 = 12</div>
+            <div class="step">Banyak data: 3</div>
+            <div class="step">Hasil: 12 / 3 = 4</div>
+        </div>
+
+        <div class="card">
+            <h2>2. Median (Nilai Tengah)</h2>
+            <p>Median adalah nilai tengah setelah data diurutkan dari terkecil ke terbesar.</p>
+            [Image illustrating how to find the median of a dataset]
+            <div class="step">Jika ganjil: Ambil nilai tepat di tengah.</div>
+            <div class="step">Jika genap: Ambil rata-rata dari dua nilai tengah.</div>
+        </div>
+
+        <div class="card">
+            <h2>3. Modus (Nilai Sering Muncul)</h2>
+            <p>Modus adalah data yang memiliki frekuensi paling banyak atau paling sering muncul.</p>
+            <div class="step">Contoh: 1, 2, 2, 3 -> Modus adalah 2.</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-main" onclick="startQuiz('mudah')">🎮 Quiz Level Mudah</button>
+            <button class="btn-main" onclick="startQuiz('sulit')" style="background: var(--secondary);">🔥 Quiz Level Sulit</button>
+        </div>
+    </div>
+
+    <div id="quiz-page" style="display: none;">
+        <div class="card">
+            <h3 id="quiz-title" style="color: var(--primary); margin: 0 0 10px 0;">Level: Mudah</h3>
+            <p id="progress" style="margin-bottom: 20px; font-weight: bold; opacity: 0.6;">Soal 1 dari 5</p>
+            <p id="question-text" style="font-size: 1.2rem; font-weight: 600;"></p>
+            <div id="options-box"></div>
+            <button id="next-btn" class="btn-main" style="display: none; width: 100%; margin-top: 20px;" onclick="nextQuestion()">Lanjut Soal</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = {
+        mudah: [
+            { q: "Mean dari data 5, 5, 10, 10 adalah...", a: ["5", "7.5", "10", "30"], c: 1 },
+            { q: "Median dari data terurut 2, 4, 6, 8, 10 adalah...", a: ["4", "6", "8", "5"], c: 1 },
+            { q: "Modus dari data 1, 2, 2, 3, 4, 4, 4, 5 adalah...", a: ["2", "4", "5", "Tidak ada"], c: 1 },
+            { q: "Jika jumlah data adalah 50 dan banyak data adalah 5, maka Mean-nya...", a: ["5", "10", "25", "50"], c: 1 },
+            { q: "Urutkan data 5, 2, 8 untuk mencari Median. Nilai tengahnya adalah...", a: ["2", "5", "8", "15"], c: 1 }
+        ],
+        sulit: [
+            { q: "Median dari data 4, 8, 6, 2 adalah...", a: ["4", "5", "6", "7"], c: 1 },
+            { q: "Mean dari 5 siswa adalah 80. Jika ditambah 1 siswa dengan nilai 92, Mean barunya...", a: ["81", "82", "84", "86"], c: 1 },
+            { q: "Data: 2, 3, 3, 4, 5, 5, x. Jika modus adalah 5, maka nilai x yang mungkin...", a: ["2", "3", "4", "5"], c: 3 },
+            { q: "Mean dari x, 10, 15 adalah 10. Nilai x adalah...", a: ["5", "10", "0", "15"], c: 2 },
+            { q: "Median dari data berkelompok/frekuensi: (Nilai 5: Frek 2), (Nilai 6: Frek 3), (Nilai 7: Frek 1). Mediannya...", a: ["5", "5.5", "6", "7"], c: 2 }
+        ]
+    };
+
+    let currentLvl = 'mudah';
+    let currentIdx = 0;
+    let score = 0;
+
+    function toggleMode() {
+        const body = document.body;
+        const btn = document.getElementById('theme-btn');
+        if (body.hasAttribute('data-theme')) {
+            body.removeAttribute('data-theme');
+            btn.innerText = "🌙 Mode Gelap";
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            btn.innerText = "☀️ Mode Terang";
+        }
+    }
+
+    function startQuiz(lvl) {
+        currentLvl = lvl;
+        currentIdx = 0;
+        score = 0;
+        document.getElementById('materi-page').style.display = 'none';
+        document.getElementById('hero').style.display = 'none'; 
+        document.getElementById('quiz-page').style.display = 'block';
+        document.getElementById('quiz-title').innerText = "Level: " + (lvl === 'mudah' ? 'Mudah' : 'Sulit');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const data = quizData[currentLvl][currentIdx];
+        document.getElementById('progress').innerText = `Soal ${currentIdx + 1} dari 5`;
+        document.getElementById('question-text').innerText = data.q;
+        document.getElementById('next-btn').style.display = "none";
+        
+        const box = document.getElementById('options-box');
+        box.innerHTML = "";
+        
+        data.a.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option';
+            btn.innerText = opt;
+            btn.onclick = () => checkAns(i, data.c, btn);
+            box.appendChild(btn);
+        });
+    }
+
+    function checkAns(selected, correct, btn) {
+        const options = document.querySelectorAll('.option');
+        options.forEach(b => b.disabled = true);
+        if(selected === correct) {
+            btn.classList.add('correct');
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            options[correct].classList.add('correct');
+        }
+        document.getElementById('next-btn').style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < 5) {
+            loadQuestion();
+        } else {
+            finish();
+        }
+    }
+
+    function finish() {
+        document.getElementById('quiz-page').innerHTML = `
+            <div class="card" style="text-align:center;">
+                <h2>Latihan Selesai!</h2>
+                <p>Skor Anda: <b>${score * 20} / 100</b></p>
+                <button class="btn-main" onclick="location.reload()">Kembali ke Materi</button>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
